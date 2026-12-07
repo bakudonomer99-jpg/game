@@ -1,0 +1,79 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #000;
+    color: #ddd;
+    font-family: 'Courier New', monospace;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+#main-menu { max-width: 500px; margin: 60px auto; text-align: center; }
+#main-menu h1 { font-size: 38px; color: #0f0; text-shadow: 0 0 20px #0f0; margin-bottom: 15px; }
+.subtitle { color: #666; margin-bottom: 30px; font-size: 14px; }
+
+.menu-btn {
+    display: block; width: 100%; padding: 15px 20px; margin: 10px 0;
+    background: #1a1a1a; color: #0f0; border: 2px solid #0f0; border-radius: 6px;
+    font-size: 18px; font-family: 'Courier New', monospace; cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.menu-btn:hover { background: #0f0; color: #000; box-shadow: 0 0 20px #0f0; }
+
+#game { max-width: 650px; margin: 0 auto; position: relative; }
+
+#back-to-menu {
+    position: fixed; top: 15px; left: 15px; padding: 8px 15px; background: #222; color: #0f0;
+    border: 1px solid #0f0; border-radius: 4px; font-family: 'Courier New', monospace; cursor: pointer; z-index: 999; font-size: 14px;
+}
+#back-to-menu:hover { background: #0f0; color: #000; }
+
+#scene-img { width: 100%; max-width: 450px; display: block; margin: 0 auto 15px; border: 2px solid #333; border-radius: 4px; background: #111; }
+#text { font-size: 16px; line-height: 1.6; min-height: 150px; margin-bottom: 20px; white-space: pre-wrap; }
+#text p { margin-bottom: 10px; }
+
+#game button:not(#back-to-menu) {
+    display: block; width: 100%; padding: 12px 15px; margin: 8px 0;
+    background: #1a1a1a; color: #0f0; border: 1px solid #0f0; border-radius: 4px;
+    font-size: 15px; font-family: 'Courier New', monospace; cursor: pointer; text-align: left; transition: all 0.15s;
+}
+#game button:not(#back-to-menu):hover { background: #0f0; color: #000; }
+
+#settings-screen, #achievements-screen, #stats-screen, #ai-screen { max-width: 600px; margin: 40px auto; text-align: center; }
+#settings-screen h2, #achievements-screen h2, #stats-screen h2, #ai-screen h2 { color: #0f0; margin-bottom: 25px; font-size: 28px; }
+.setting-block { margin-bottom: 25px; text-align: left; }
+.setting-block label { display: block; margin-bottom: 8px; color: #0f0; }
+
+#lang-select { width: 100%; padding: 12px; background: #1a1a1a; color: #0f0; border: 1px solid #0f0; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 16px; cursor: pointer; }
+
+#ach-progress { color: #ffd700; margin-bottom: 20px; font-size: 18px; }
+#ach-list { text-align: left; margin-bottom: 20px; }
+.ach-item { display: flex; align-items: center; gap: 15px; padding: 12px; margin-bottom: 8px; border-radius: 6px; background: #1a1a1a; border: 1px solid #333; }
+.ach-item.unlocked { border-color: #ffd700; background: linear-gradient(135deg, #2a0a0a, #1a1a1a); box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+.ach-item.locked { opacity: 0.5; filter: grayscale(1); }
+.ach-icon { font-size: 32px; }
+.ach-info { flex: 1; }
+.ach-name { font-weight: bold; font-size: 14px; }
+.ach-desc { font-size: 11px; color: #999; margin-top: 2px; }
+
+#stats-content { text-align: left; background: #1a1a1a; border: 1px solid #333; border-radius: 6px; padding: 20px; margin-bottom: 20px; line-height: 1.8; }
+#stats-content p { margin-bottom: 8px; }
+#stats-content b { color: #0f0; }
+
+.verdict { color: #ff0; font-size: 20px; font-weight: bold; text-align: center; padding: 15px; border: 2px solid #ff0; border-radius: 8px; margin: 15px 0; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 10px #ff0; } 50% { box-shadow: 0 0 25px #ff0; } }
+
+/* ===== СТИЛИ ДЛЯ ИИ ЧАТА ===== */
+#ai-screen {
+    animation: fadeIn 0.3s;
+}
+#ai-input:focus {
+    box-shadow: 0 0 10px #0f0;
+}
+#back-to-menu-ai:hover {
+    background: #0f0 !important; 
+    color: #000 !important;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

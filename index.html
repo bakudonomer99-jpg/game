@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страшный дом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main-menu">
+        <h1>🏚️ СТРАШНЫЙ ДОМ 🏚️</h1>
+        <p class="subtitle">Хоррор-квест с ИИСУС-судьёй</p>
+        <button class="menu-btn" onclick="startGame()">▶ ИГРАТЬ</button>
+        <button class="menu-btn" onclick="openSettings()">⚙ НАСТРОЙКИ</button>
+        <button class="menu-btn" onclick="openAchievements()">🏆 ДОСТИЖЕНИЯ</button>
+        <button class="menu-btn" onclick="openStats()">📊 СТАТИСТИКА</button>
+        <!-- НОВЫЕ КНОПКИ -->
+        <button class="menu-btn" onclick="openAI('book')">📖 СПРОСИТЬ УЧЕБНИК</button>
+        <button class="menu-btn" onclick="openAI('jokes')">🤣 ЧЕРНЫЙ ЮМОР</button>
+    </div>
+
+    <div id="game" style="display:none;">
+        <button id="back-to-menu" onclick="backToMenu()">⬅ МЕНЮ</button>
+        <img id="scene-img" src="" alt="">
+        <div id="text"></div>
+        <div id="choices"></div>
+    </div>
+
+    <!-- НОВЫЙ ЭКРАН ДЛЯ ИИ -->
+    <div id="ai-screen" style="display:none; max-width: 650px; margin: 0 auto;">
+        <button id="back-to-menu-ai" onclick="backToMenu()" style="position: fixed; top: 15px; left: 15px; padding: 8px 15px; background: #222; color: #0f0; border: 1px solid #0f0; border-radius: 4px; font-family: 'Courier New', monospace; cursor: pointer; z-index: 999; font-size: 14px;">⬅ МЕНЮ</button>
+        <h2 id="ai-title" style="color: #0f0; text-align: center; margin-bottom: 20px; margin-top: 40px;">ИИ-Ассистент</h2>
+        
+        <div id="chat-box" style="height: 400px; overflow-y: auto; background: #111; border: 1px solid #0f0; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <p style="color:#666; text-align:center;">Задай свой вопрос...</p>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 40px;">
+            <input type="text" id="ai-input" placeholder="Напиши вопрос..." style="flex: 1; padding: 10px; background: #222; color: #0f0; border: 1px solid #0f0; font-family: 'Courier New', monospace; outline: none;">
+            <button onclick="sendToAI()" style="padding: 10px 20px; background: #1a1a1a; color: #0f0; border: 1px solid #0f0; cursor: pointer; font-family: 'Courier New', monospace;">ОТПРАВИТЬ</button>
+        </div>
+    </div>
+
+    <div id="settings-screen" style="display:none;">
+        <h2>⚙ НАСТРОЙКИ</h2>
+        <div class="setting-block">
+            <label>🌐 ЯЗЫК:</label>
+            <select id="lang-select" onchange="changeLang(this.value)">
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="uk">🇺🇦 Українська</option>
+                <option value="kk">🇰🇿 Қазақша</option>
+                <option value="hy">🇦🇲 Հայերեն</option>
+                <option value="tg">🇹🇯 Тоҷикӣ</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="zh">🇨🇳 中文</option>
+                <option value="ja">🇯🇵 日本語</option>
+            </select>
+        </div>
+        <div class="setting-block">
+            <button class="menu-btn" onclick="resetAchievements()">🗑 Сбросить достижения</button>
+        </div>
+        <button class="menu-btn" onclick="backToMenu()">⬅ НАЗАД</button>
+    </div>
+
+    <div id="achievements-screen" style="display:none;">
+        <h2>🏆 ДОСТИЖЕНИЯ</h2>
+        <p id="ach-progress">Открыто: 0 / 0</p>
+        <div id="ach-list"></div>
+        <button class="menu-btn" onclick="backToMenu()">⬅ НАЗАД</button>
+    </div>
+
+    <div id="stats-screen" style="display:none;">
+        <h2>📊 СТАТИСТИКА</h2>
+        <div id="stats-content"></div>
+        <button class="menu-btn" onclick="backToMenu()">⬅ НАЗАД</button>
+    </div>
+
+    <script src="menu.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
